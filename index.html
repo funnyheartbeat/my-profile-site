@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindy Kim | Portfolio Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#020917',
+              900: '#0A1628',
+              800: '#0F2040',
+              700: '#162B55',
+              600: '#1E3A6E',
+            },
+            yellow: {
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', 'Noto Sans KR', sans-serif; }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #EAB308;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .skill-card:hover .skill-icon {
+      transform: scale(1.15);
+      transition: transform 0.3s ease;
+    }
+
+    .project-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(234, 179, 8, 0.15);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0A1628; }
+    ::-webkit-scrollbar-thumb { background: #EAB308; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-navy-900 text-white">
+
+  <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="text-2xl font-bold tracking-wide">
+        <span class="text-white">Mindy</span><span class="text-yellow-500">.</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-8 text-base font-medium text-gray-300">
+        <li><a href="#about"     class="nav-link hover:text-white transition-colors">About</a></li>
+        <li><a href="#skills"    class="nav-link hover:text-white transition-colors">Skills</a></li>
+        <li><a href="#portfolio" class="nav-link hover:text-white transition-colors">Portfolio</a></li>
+        <li><a href="#contact"   class="nav-link hover:text-white transition-colors">Contact</a></li>
+      </ul>
+
+      <!-- CTA Button -->
+      <a href="#contact" class="hidden md:inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-400 text-black font-semibold text-base px-6 py-2.5 rounded-full transition-colors duration-200">
+        연락하기
+      </a>
+
+      <!-- Mobile Hamburger -->
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2">
+        <span class="block w-6 h-0.5 bg-white transition-all"></span>
+        <span class="block w-6 h-0.5 bg-white transition-all"></span>
+        <span class="block w-6 h-0.5 bg-white transition-all"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-800 border-t border-navy-700 px-6 py-4">
+      <ul class="flex flex-col gap-4 text-sm font-medium text-gray-300">
+        <li><a href="#about"     class="block hover:text-yellow-400 transition-colors" onclick="closeMobileMenu()">About</a></li>
+        <li><a href="#skills"    class="block hover:text-yellow-400 transition-colors" onclick="closeMobileMenu()">Skills</a></li>
+        <li><a href="#portfolio" class="block hover:text-yellow-400 transition-colors" onclick="closeMobileMenu()">Portfolio</a></li>
+        <li><a href="#contact"   class="block hover:text-yellow-400 transition-colors" onclick="closeMobileMenu()">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <section id="hero" class="min-h-screen flex items-center relative overflow-hidden bg-navy-950">
+    <!-- Background decoration -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-yellow-500 opacity-5 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 left-1/4 w-64 h-64 bg-yellow-400 opacity-5 rounded-full blur-3xl"></div>
+      <!-- Grid lines -->
+      <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(rgba(234,179,8,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(234,179,8,0.3) 1px, transparent 1px); background-size: 60px 60px;"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 pt-24 pb-16 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-navy-800 border border-yellow-500/30 text-yellow-400 text-xs font-medium px-4 py-2 rounded-full mb-8">
+          <span class="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></span>
+          Portfolio Manager · Global Asset Management
+        </div>
+
+        <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6">
+          <span class="text-white">Mindy</span><br />
+          <span class="text-yellow-500">Kim</span>
+        </h1>
+
+        <p class="text-xl md:text-2xl text-gray-300 font-light mb-4 leading-relaxed">
+          글로벌 top 3 자산운용사에서<br class="hidden sm:block" />
+          주식 운용을 하고 있습니다.
+        </p>
+        <p class="text-base text-gray-500 mb-12">
+          기업 분석 · 포트폴리오 운용 · 밸류에이션 분석
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-6">
+          <a href="#portfolio" class="inline-flex items-center justify-center gap-2 bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-12 py-5 rounded-full transition-all duration-200 hover:scale-105">
+            Portfolio 보기
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 border border-gray-600 hover:border-yellow-500 text-gray-300 hover:text-yellow-400 font-medium px-12 py-5 rounded-full transition-all duration-200">
+            연락하기
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-600 text-xs">
+      <span>Scroll</span>
+      <div class="w-px h-12 bg-gradient-to-b from-gray-600 to-transparent animate-pulse"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
+  <section id="about" class="py-28 bg-navy-800">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="fade-in grid md:grid-cols-2 gap-16 items-center">
+        <!-- Text -->
+        <div>
+          <p class="text-yellow-500 text-sm font-semibold tracking-widest uppercase mb-4">About Me</p>
+          <h2 class="text-4xl md:text-5xl font-bold text-white mb-8 leading-tight">
+            시장을 읽고,<br /><span class="text-yellow-500">가치를 찾습니다.</span>
+          </h2>
+          <div class="space-y-5 text-gray-400 leading-relaxed">
+            <p>
+              글로벌 top 3 자산운용사에서 주식 포트폴리오 매니저로 근무하며, 국내외 기업에 대한 심층 분석과 전략적 자산 배분을 담당하고 있습니다.
+            </p>
+            <p>
+              장기적인 펀더멘털 관점에서 기업의 내재 가치를 발굴하고, 리스크를 정교하게 관리하여 안정적이고 우수한 수익을 추구합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 gap-6">
+          <div class="bg-navy-800 border border-navy-700 rounded-2xl p-6">
+            <div class="text-4xl font-bold text-yellow-500 mb-2">10+</div>
+            <div class="text-gray-400 text-sm">Years of Experience</div>
+          </div>
+          <div class="bg-navy-800 border border-navy-700 rounded-2xl p-6">
+            <div class="text-4xl font-bold text-yellow-500 mb-2">Top 3</div>
+            <div class="text-gray-400 text-sm">Global Asset Manager</div>
+          </div>
+          <div class="bg-navy-800 border border-navy-700 rounded-2xl p-6">
+            <div class="text-4xl font-bold text-yellow-500 mb-2">∞</div>
+            <div class="text-gray-400 text-sm">Companies Analyzed</div>
+          </div>
+          <div class="bg-navy-800 border border-navy-700 rounded-2xl p-6">
+            <div class="text-4xl font-bold text-yellow-500 mb-2">AUM</div>
+            <div class="text-gray-400 text-sm">Portfolio Management</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ SKILLS ═══════════════════════════════ -->
+  <section id="skills" class="py-28 bg-black">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="fade-in text-center mb-16">
+        <p class="text-yellow-500 text-sm font-semibold tracking-widest uppercase mb-4">Expertise</p>
+        <h2 class="text-4xl md:text-5xl font-bold text-white">핵심 역량</h2>
+      </div>
+
+      <div class="fade-in grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Skill Card 1 -->
+        <div class="skill-card bg-navy-900 border border-navy-700 hover:border-yellow-500/50 rounded-2xl p-8 transition-all duration-300">
+          <div class="skill-icon text-4xl mb-5">🔍</div>
+          <h3 class="text-xl font-bold text-white mb-3">기업 분석</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">재무제표 분석, 사업 모델 이해, 산업 구조 파악을 통한 투자 대상 기업의 경쟁 우위 및 성장성 평가</p>
+        </div>
+
+        <!-- Skill Card 2 -->
+        <div class="skill-card bg-navy-900 border border-navy-700 hover:border-yellow-500/50 rounded-2xl p-8 transition-all duration-300">
+          <div class="skill-icon text-4xl mb-5">📊</div>
+          <h3 class="text-xl font-bold text-white mb-3">포트폴리오 운용</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">전략적 자산 배분, 리스크 관리, 벤치마크 대비 초과 수익 창출을 위한 포트폴리오 구성 및 리밸런싱</p>
+        </div>
+
+        <!-- Skill Card 3 -->
+        <div class="skill-card bg-navy-900 border border-navy-700 hover:border-yellow-500/50 rounded-2xl p-8 transition-all duration-300">
+          <div class="skill-icon text-4xl mb-5">💹</div>
+          <h3 class="text-xl font-bold text-white mb-3">밸류에이션 분석</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">DCF, PER, PBR, EV/EBITDA 등 다양한 밸류에이션 기법을 활용한 기업 내재 가치 산출 및 투자 판단</p>
+        </div>
+
+        <!-- Skill Card 4 -->
+        <div class="skill-card bg-navy-900 border border-navy-700 hover:border-yellow-500/50 rounded-2xl p-8 transition-all duration-300">
+          <div class="skill-icon text-4xl mb-5">🌏</div>
+          <h3 class="text-xl font-bold text-white mb-3">글로벌 매크로</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">글로벌 경제 동향, 금리·환율·지정학적 리스크 분석을 통한 투자 전략 수립 및 포트폴리오 헤지</p>
+        </div>
+
+        <!-- Skill Card 5 -->
+        <div class="skill-card bg-navy-900 border border-navy-700 hover:border-yellow-500/50 rounded-2xl p-8 transition-all duration-300">
+          <div class="skill-icon text-4xl mb-5">📈</div>
+          <h3 class="text-xl font-bold text-white mb-3">리스크 관리</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">VaR, 시나리오 분석, 스트레스 테스트를 통한 포트폴리오 리스크 계량화 및 하방 리스크 통제</p>
+        </div>
+
+        <!-- Skill Card 6 -->
+        <div class="skill-card bg-navy-900 border border-navy-700 hover:border-yellow-500/50 rounded-2xl p-8 transition-all duration-300">
+          <div class="skill-icon text-4xl mb-5">🤝</div>
+          <h3 class="text-xl font-bold text-white mb-3">IR 커뮤니케이션</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">기업 경영진 미팅, 애널리스트 컨퍼런스 참여, 투자 의사결정 보고서 작성 및 운용 전략 프레젠테이션</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PORTFOLIO ═══════════════════════════════ -->
+  <section id="portfolio" class="py-28 bg-navy-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="fade-in text-center mb-16">
+        <p class="text-yellow-500 text-sm font-semibold tracking-widest uppercase mb-4">Work</p>
+        <h2 class="text-4xl md:text-5xl font-bold text-white">Portfolio</h2>
+        <p class="text-gray-500 mt-4 max-w-xl mx-auto">주요 투자 분석 및 운용 프로젝트 사례입니다.</p>
+      </div>
+
+      <div class="fade-in grid md:grid-cols-3 gap-8">
+
+        <!-- Project Card 1 -->
+        <div class="project-card bg-black border border-navy-700 rounded-2xl overflow-hidden">
+          <div class="h-48 bg-gradient-to-br from-navy-800 to-black flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/10 to-transparent"></div>
+            <span class="text-6xl relative z-10">🏭</span>
+          </div>
+          <div class="p-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-full font-medium">섹터 분석</span>
+              <span class="text-xs text-gray-600">2024</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">글로벌 반도체 섹터 투자전략</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-5">AI 인프라 수요 급증에 따른 반도체 밸류체인 분석. 메모리·파운드리·팹리스 별 차별화된 투자 기회 발굴 및 비중 조절 전략 수립.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs bg-navy-800 text-gray-400 px-3 py-1 rounded-full">밸류에이션</span>
+              <span class="text-xs bg-navy-800 text-gray-400 px-3 py-1 rounded-full">섹터 로테이션</span>
+              <span class="text-xs bg-navy-800 text-gray-400 px-3 py-1 rounded-full">AI 테마</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div class="project-card bg-black border border-navy-700 rounded-2xl overflow-hidden">
+          <div class="h-48 bg-gradient-to-br from-navy-800 to-black flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/10 to-transparent"></div>
+            <span class="text-6xl relative z-10">🏦</span>
+          </div>
+          <div class="p-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-full font-medium">포트폴리오 운용</span>
+              <span class="text-xs text-gray-600">2023</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">고금리 환경 대응 자산배분 전략</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-5">금리 상승 사이클 하에서의 섹터별 영향 분석 및 포트폴리오 리포지셔닝. 금융·에너지 비중 확대와 성장주 리스크 헤지를 통한 수익률 방어.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs bg-navy-800 text-gray-400 px-3 py-1 rounded-full">매크로</span>
+              <span class="text-xs bg-navy-800 text-gray-400 px-3 py-1 rounded-full">자산배분</span>
+              <span class="text-xs bg-navy-800 text-gray-400 px-3 py-1 rounded-full">리스크 관리</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 3 -->
+        <div class="project-card bg-black border border-navy-700 rounded-2xl overflow-hidden">
+          <div class="h-48 bg-gradient-to-br from-navy-800 to-black flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/10 to-transparent"></div>
+            <span class="text-6xl relative z-10">🌱</span>
+          </div>
+          <div class="p-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-full font-medium">ESG 투자</span>
+              <span class="text-xs text-gray-600">2023</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">ESG 통합 투자 프레임워크 구축</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-5">글로벌 ESG 평가 기준과 재무 펀더멘털을 결합한 통합 스코어링 모델 개발. 장기 초과 수익과 지속가능성을 동시에 추구하는 전략 수립.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs bg-navy-800 text-gray-400 px-3 py-1 rounded-full">ESG</span>
+              <span class="text-xs bg-navy-800 text-gray-400 px-3 py-1 rounded-full">퀀트 모델</span>
+              <span class="text-xs bg-navy-800 text-gray-400 px-3 py-1 rounded-full">지속가능투자</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+  <section id="contact" class="py-28 bg-black">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="fade-in text-center mb-16">
+        <p class="text-yellow-500 text-sm font-semibold tracking-widest uppercase mb-4">Contact</p>
+        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">함께 이야기해요</h2>
+        <p class="text-gray-500">투자 관련 문의나 협업 제안을 환영합니다.</p>
+      </div>
+
+      <div class="fade-in grid md:grid-cols-2 gap-12 items-start">
+        <!-- Contact Info -->
+        <div class="space-y-8">
+          <div class="flex items-center gap-5">
+            <div class="w-14 h-14 bg-navy-800 border border-navy-700 rounded-xl flex items-center justify-center text-yellow-500 text-2xl flex-shrink-0">
+              📱
+            </div>
+            <div>
+              <p class="text-gray-500 text-sm mb-1">Phone</p>
+              <p class="text-white font-semibold text-lg">010-1111-1111</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-5">
+            <div class="w-14 h-14 bg-navy-800 border border-navy-700 rounded-xl flex items-center justify-center text-yellow-500 text-2xl flex-shrink-0">
+              🏢
+            </div>
+            <div>
+              <p class="text-gray-500 text-sm mb-1">Location</p>
+              <p class="text-white font-semibold">Seoul, South Korea</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-5">
+            <div class="w-14 h-14 bg-navy-800 border border-navy-700 rounded-xl flex items-center justify-center text-yellow-500 text-2xl flex-shrink-0">
+              💼
+            </div>
+            <div>
+              <p class="text-gray-500 text-sm mb-1">Role</p>
+              <p class="text-white font-semibold">Portfolio Manager</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <form class="space-y-5" onsubmit="handleSubmit(event)">
+          <div>
+            <label class="block text-gray-400 text-sm mb-2">이름</label>
+            <input type="text" placeholder="홍길동" class="w-full bg-navy-900 border border-navy-700 focus:border-yellow-500 text-white placeholder-gray-600 rounded-xl px-5 py-3.5 outline-none transition-colors text-sm" />
+          </div>
+          <div>
+            <label class="block text-gray-400 text-sm mb-2">연락처 / 이메일</label>
+            <input type="text" placeholder="email@example.com" class="w-full bg-navy-900 border border-navy-700 focus:border-yellow-500 text-white placeholder-gray-600 rounded-xl px-5 py-3.5 outline-none transition-colors text-sm" />
+          </div>
+          <div>
+            <label class="block text-gray-400 text-sm mb-2">메시지</label>
+            <textarea rows="4" placeholder="문의 내용을 입력해주세요." class="w-full bg-navy-900 border border-navy-700 focus:border-yellow-500 text-white placeholder-gray-600 rounded-xl px-5 py-3.5 outline-none transition-colors text-sm resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-4 rounded-xl transition-all duration-200 hover:scale-[1.02]">
+            메시지 보내기
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="bg-navy-950 border-t border-navy-800 py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-gray-600 text-sm">
+      <p>© 2026 <span class="text-yellow-500 font-semibold">Mindy Kim</span>. All rights reserved.</p>
+      <p>Portfolio Manager · Global Asset Management</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════ JAVASCRIPT ═══════════════════════════════ -->
+  <script>
+    // ── Navbar scroll effect ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-navy-950/95', 'backdrop-blur-sm', 'border-b', 'border-navy-800');
+      } else {
+        navbar.classList.remove('bg-navy-950/95', 'backdrop-blur-sm', 'border-b', 'border-navy-800');
+      }
+    });
+
+    // ── Mobile menu toggle ──
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // ── Fade-in on scroll ──
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── Active nav link highlight ──
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav .nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 120) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active', 'text-white');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active', 'text-white');
+        }
+      });
+    });
+
+    // ── Form submit ──
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = '✓ 전송 완료!';
+      btn.classList.remove('bg-yellow-500', 'hover:bg-yellow-400');
+      btn.classList.add('bg-green-600');
+      setTimeout(() => {
+        btn.textContent = '메시지 보내기';
+        btn.classList.add('bg-yellow-500', 'hover:bg-yellow-400');
+        btn.classList.remove('bg-green-600');
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
